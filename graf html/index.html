@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Road Graph Viewer — kotr2-remake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🗺️ Road Graph Viewer</h1>
+    <div class="controls">
+      <label>Файл: <input type="file" id="fileInput" accept=".md,.txt"></label>
+      <button id="reloadBtn">Перезагрузить демо</button>
+      <label><input type="checkbox" id="showPOI" checked> POI</label>
+      <label><input type="checkbox" id="showLabels" checked> Подписи узлов</label>
+      <label><input type="checkbox" id="highlightErrors" checked> Подсветить ошибки</label>
+      <button id="fitBtn">Уместить</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="graphContainer">
+      <canvas id="graphCanvas"></canvas>
+      <div id="tooltip" class="tooltip"></div>
+    </div>
+    <aside id="sidebar">
+      <div class="panel">
+        <h2>📊 Статистика</h2>
+        <div id="stats"></div>
+      </div>
+      <div class="panel">
+        <h2>🔴 Ошибки</h2>
+        <div id="errors"></div>
+      </div>
+      <div class="panel">
+        <h2>🟡 Предупреждения</h2>
+        <div id="warnings"></div>
+      </div>
+      <div class="panel">
+        <h2>🎨 Легенда</h2>
+        <div class="legend">
+          <div><span class="swatch" style="background:#e63946"></span> A — 6 полос, 110</div>
+          <div><span class="swatch" style="background:#ff69b4"></span> B — 4 полосы, 90</div>
+          <div><span class="swatch" style="background:#40e0d0"></span> C — 2 полосы шир., 90</div>
+          <div><span class="swatch" style="background:#9b59b6"></span> D — 2 полосы узк., 70</div>
+          <div><span class="swatch" style="background:#ecf0f1;border:1px solid #999"></span> E — грунт, 50</div>
+          <div><span class="swatch" style="background:#f1c40f"></span> S — скрытая</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="anchors.js"></script>
+  <script src="parser.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
